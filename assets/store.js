@@ -51,11 +51,11 @@ export default {
     } else if (event.target.classList.contains("buyNow")) {
       event.preventDefault();
       const data = new FormData(event.target.form);
-      this.onCheckout([{ name: data.get("name"), color: data.get("color") }], true);
+      this.onCheckout([{ name: data.get("name"), color: data.get("color") }], true).catch(console.error);
     } else if (event.target.matches("#cart .delete")) {
       this.onDelete(event);
     } else if (event.target.id === "checkout") { 
-      this.onCheckout();
+      this.onCheckout().catch(console.error);
     }
   },
 
@@ -126,7 +126,7 @@ export default {
     }
 
     const info = cart.map(x => ({
-      ...x, price: parseFloat(products[x.name].Price),
+      ...x, price: Number.parseFloat(products[x.name].Price),
       cover: products[x.name].Cover
     }));
 

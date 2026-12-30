@@ -48,7 +48,12 @@ import * as params from '@params';
             const copy = response.clone();
             caches.open(version + staticCacheName)
               .then(function (cache) {
-                cache.put(request, copy);
+                cache.put(request, copy).catch(function (e) {
+                  console.log("Error", e);
+                });
+              })
+              .catch(function (e) {
+                console.log("Error", e);
               });
             return response;
           })
