@@ -15,7 +15,7 @@
 <h2>Purchase</h2>
     <form>
     <label for="product-name" style="position:absolute;left:-9999px;">Product</label>
-    <input type="hidden" id="product-name" value="{{.Page.Params.product}}" name="name">
+    <input id="product-name" type="hidden" name="name" value="{{ .Page.Params.product }}">
     {{if gt (len (index $product "Colors")) 0}}
     <select name="color">
       {{range split (index $product "Colors") ","}}
