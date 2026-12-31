@@ -1,5 +1,5 @@
 {{define "bodyClass"}} 
-{{ path.Dir .Page.FirstSection.File.Path }} page 
+{{ with .Page.FirstSection }}{{ with .File }}{{ path.Dir .Path }}{{ end }}{{ end }} page 
 {{end}}
 {{define "body"}}
 <main>

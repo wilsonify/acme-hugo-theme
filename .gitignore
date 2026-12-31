@@ -1,2 +1,6 @@
 .idea/
 .vscode/
+node_modules/
+public/
+resources/_gen/
+.hugo_build.lock
